@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geração Tempo Real - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1C1C22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A4A52;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A5A62;
+        }
+    </style>
+</head>
+<body class="bg-[#0B0B0F]">
+
+    <sidebar-component page="realtimegeneration"></sidebar-component>
+    
+    <div class="flex">
+        <!-- Settings Sidebar -->
+        <aside class="w-80 bg-[#1a1a1a] p-4 overflow-y-auto h-screen ml-64 border-r" style="border-color: rgba(128, 128, 128, 0.3);">
+            <div class="space-y-6">
+                <!-- Model Section -->
+                <div>
+                    <div class="bg-[#2a2a2a] border border-gray-600 rounded-lg p-3">
+                        <div class="text-xs text-gray-400 mb-1">MODELO</div>
+                        <div class="font-bold text-white">Pollinations AI Tempo Real</div>
+                    </div>
+                </div>
+
+                <!-- Generation Mode -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Modo de Geração</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded mode-btn">Tempo Real</button>
+                        <button class="px-3 py-2 text-sm border-2 rounded mode-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Manual</button>
+                    </div>
+                </div>
+
+                <!-- Dimensions -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Dimensões da Imagem</h3>
+                    <div class="grid grid-cols-4 gap-2 mb-3">
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">2:3</button>
+                        <button class="aspect-square border-2 border-white bg-white/10 rounded flex flex-col items-center justify-center text-xs text-white dimension-btn">1:1</button>
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">16:9</button>
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Custom</button>
+                    </div>
+                </div>
+
+                <!-- Speed Settings -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Velocidade</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 rounded speed-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Lenta</button>
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded speed-btn">Rápida</button>
+                        <button class="px-3 py-2 text-sm border-2 rounded speed-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Ultra</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="flex-1 p-8 text-white">
+            <h1 class="text-2xl font-bold text-white mb-6">Geração de Imagens em Tempo Real</h1>
+            
+            <!-- Prompt Input -->
+            <div class="mb-6">
+                <div class="flex items-center bg-[#2a2a2a] rounded-lg p-3" style="border: 1px solid rgba(128, 128, 128, 0.3);">
+                    <input 
+                        type="text" 
+                        id="promptInput" 
+                        placeholder="Digite seu prompt aqui... (gera automaticamente enquanto você digita)" 
+                        class="flex-1 bg-transparent text-white outline-none"
+                    >
+                    <button 
+                        onclick="generateImage()" 
+                        class="ml-3 bg-white text-black px-6 py-2 rounded-lg transition-colors hover:bg-gray-200"
+                    >
+                        Gerar
+                    </button>
+                </div>
+                <div class="text-xs text-gray-400 mt-2">💡 A imagem é gerada automaticamente enquanto você digita</div>
+            </div>
+
+            <!-- Generated Image -->
+            <div class="mb-4">
+                <h2 class="text-lg font-semibold text-white mb-4">Imagem Gerada</h2>
+                <div id="imageOutput" class="w-full max-w-2xl aspect-square bg-[#1a1a1a] rounded-lg flex items-center justify-center" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                    <p class="text-gray-400 text-center">
+                        <div class="text-4xl mb-2">⚡</div>
+                        <div>Digite um prompt para gerar imagem em tempo real</div>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let generateTimeout;
+        
+        function generateImage() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) return;
+            
+            const imageOutput = document.getElementById('imageOutput');
+            const seed = Math.floor(Math.random() * 1000000);
+            const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=512&height=512&seed=${seed}&nologo=true&enhance=true`;
+            
+            imageOutput.innerHTML = `
+                <div class="text-center">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-2"></div>
+                    <p class="text-gray-400 text-sm">Gerando...</p>
+                </div>
+            `;
+            
+            const img = new Image();
+            img.onload = () => {
+                imageOutput.innerHTML = `<img src="${imageUrl}" class="w-full h-full object-cover rounded-lg" alt="${prompt}">`;
+                
+                // Salvar no histórico
+                try {
+                    let history = JSON.parse(sessionStorage.getItem('images') || '[]');
+                    history.push({ url: imageUrl, prompt: prompt, time: new Date().toLocaleString() });
+                    sessionStorage.setItem('images', JSON.stringify(history));
+                    console.log('REALTIME SALVO:', prompt);
+                } catch(e) {
+                    console.error('Erro ao salvar:', e);
+                }
+            };
+            img.onerror = () => {
+                imageOutput.innerHTML = '<p class="text-red-400">Erro ao gerar imagem</p>';
+            };
+            img.src = imageUrl;
+        }
+        
+        // Geração automática enquanto digita (tempo real)
+        document.getElementById('promptInput').addEventListener('input', (e) => {
+            clearTimeout(generateTimeout);
+            const prompt = e.target.value.trim();
+            
+            if (prompt.length > 3) {
+                generateTimeout = setTimeout(() => {
+                    generateImage();
+                }, 800);
+            }
+        });
+        
+        // Gerar ao pressionar Enter
+        document.getElementById('promptInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                clearTimeout(generateTimeout);
+                generateImage();
+            }
+        });
+
+        // Make sidebar buttons functional
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mode buttons
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mode-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            // Dimension buttons
+            document.querySelectorAll('.dimension-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dimension-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            // Speed buttons
+            document.querySelectorAll('.speed-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.speed-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            if (typeof initSidebar === 'function') {
+                initSidebar('realtimegeneration');
+            }
+        });
+    </script>
+</body>
+</html>

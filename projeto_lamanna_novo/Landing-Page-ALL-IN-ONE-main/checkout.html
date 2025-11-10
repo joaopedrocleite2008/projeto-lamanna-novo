@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllInOne - Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #808080;
+        }
+    </style>
+</head>
+<body class="bg-black min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">Finalizar Compra</h1>
+            <p class="text-gray-400">Complete seu pagamento para ativar seu plano</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Resumo do Pedido -->
+            <div class="bg-gray-900 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-xl font-bold text-white mb-4">Resumo do Pedido</h2>
+                
+                <div id="planSummary" class="bg-gray-800 rounded-lg p-4 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-medium text-white" id="planName">Plano Pro</span>
+                        <span class="text-white font-bold" id="planPrice">R$ 79,00</span>
+                    </div>
+                    <div class="text-sm text-gray-400" id="planFeatures">
+                        200 vídeos/mês • HD + 4K • Suporte prioritário
+                    </div>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Subtotal</span>
+                        <span class="text-white" id="subtotal">R$ 79,00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Desconto (7 dias grátis)</span>
+                        <span class="text-green-400">-R$ 0,00</span>
+                    </div>
+                    <div class="border-t border-gray-700 pt-3">
+                        <div class="flex justify-between font-bold">
+                            <span class="text-white">Total</span>
+                            <span class="text-white text-lg" id="total">R$ 79,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center text-sm text-gray-300">
+                        <span class="text-green-400 mr-2">✓</span>
+                        7 dias de teste gratuito incluído
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário de Pagamento -->
+            <div class="bg-gray-900 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-xl font-bold text-white mb-6">Informações de Pagamento</h2>
+
+                <!-- Métodos de Pagamento -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-300 mb-3">Método de Pagamento</label>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button class="payment-method bg-white text-black p-4 rounded-lg font-medium hover:bg-gray-200 transition-colors flex items-center justify-center" data-method="card">
+                            <svg class="w-8 h-5 mr-3" viewBox="0 0 32 20" fill="none">
+                                <rect width="32" height="20" rx="4" fill="#1A1F71"/>
+                                <rect x="2" y="2" width="28" height="16" rx="2" fill="#FFFFFF"/>
+                                <rect x="4" y="6" width="6" height="1" fill="#1A1F71"/>
+                                <rect x="4" y="8" width="4" height="1" fill="#1A1F71"/>
+                                <rect x="4" y="10" width="8" height="1" fill="#1A1F71"/>
+                                <rect x="22" y="6" width="6" height="8" rx="1" fill="#FF5F00"/>
+                                <rect x="20" y="6" width="6" height="8" rx="1" fill="#EB001B"/>
+                                <rect x="24" y="6" width="6" height="8" rx="1" fill="#F79E1B"/>
+                            </svg>
+                            Cartão de Crédito/Débito
+                        </button>
+                        <button class="payment-method bg-gray-700 text-gray-300 p-4 rounded-lg hover:bg-gray-600 transition-colors flex items-center justify-center" data-method="pix">
+                            <svg class="w-8 h-6 mr-3" viewBox="0 0 512 200" fill="none">
+                                <rect width="512" height="200" fill="#32BCAD"/>
+                                <path d="M85.5 40h341c25.1 0 45.5 20.4 45.5 45.5v29c0 25.1-20.4 45.5-45.5 45.5h-341C60.4 160 40 139.6 40 114.5v-29C40 60.4 60.4 40 85.5 40z" fill="white"/>
+                                <path d="M155.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                                <path d="M195.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                                <path d="M235.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                                <path d="M275.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                                <text x="320" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#32BCAD">PIX</text>
+                            </svg>
+                            PIX - Pagamento Instantâneo
+                        </button>
+                        <button class="payment-method bg-gray-700 text-gray-300 p-4 rounded-lg hover:bg-gray-600 transition-colors flex items-center justify-center" data-method="boleto">
+                            <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                            Boleto Bancário
+                        </button>
+                        <button class="payment-method bg-gray-700 text-gray-300 p-4 rounded-lg hover:bg-gray-600 transition-colors flex items-center justify-center" data-method="paypal">
+                            <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="#00457C">
+                                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.26-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l1.12-7.106c.082-.518.526-.9 1.05-.9h2.19c4.298 0 7.664-1.747 8.647-6.797.03-.149.054-.294.077-.437.195-1.24-.08-2.317-.859-3.286z"/>
+                            </svg>
+                            PayPal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulário Cartão -->
+                <div id="cardForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Nome no Cartão</label>
+                        <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="João Silva">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Número do Cartão</label>
+                        <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Validade</label>
+                            <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">CVV</label>
+                            <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário PIX -->
+                <div id="pixForm" class="hidden">
+                    <div class="text-center py-8">
+                        <svg class="w-20 h-8 mx-auto mb-4" viewBox="0 0 512 200" fill="none">
+                            <rect width="512" height="200" fill="#32BCAD"/>
+                            <path d="M85.5 40h341c25.1 0 45.5 20.4 45.5 45.5v29c0 25.1-20.4 45.5-45.5 45.5h-341C60.4 160 40 139.6 40 114.5v-29C40 60.4 60.4 40 85.5 40z" fill="white"/>
+                            <path d="M155.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                            <path d="M195.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                            <path d="M235.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                            <path d="M275.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                            <text x="320" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#32BCAD">PIX</text>
+                        </svg>
+                        <h3 class="text-lg font-medium text-white mb-2">Pagamento via PIX</h3>
+                        <p class="text-gray-400 text-sm mb-4">Após confirmar, você receberá o QR Code para pagamento</p>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <p class="text-sm text-gray-300">• Pagamento instantâneo</p>
+                            <p class="text-sm text-gray-300">• Disponível 24h por dia</p>
+                            <p class="text-sm text-gray-300">• Sem taxas adicionais</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Boleto -->
+                <div id="boletoForm" class="hidden">
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        <h3 class="text-lg font-medium text-white mb-2">Boleto Bancário</h3>
+                        <p class="text-gray-400 text-sm mb-4">Vencimento em 3 dias úteis</p>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <p class="text-sm text-gray-300">• Pagamento em qualquer banco</p>
+                            <p class="text-sm text-gray-300">• Internet banking ou app</p>
+                            <p class="text-sm text-gray-300">• Confirmação em até 2 dias úteis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário PayPal -->
+                <div id="paypalForm" class="hidden">
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 mx-auto mb-4" viewBox="0 0 24 24" fill="#00457C">
+                            <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.26-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l1.12-7.106c.082-.518.526-.9 1.05-.9h2.19c4.298 0 7.664-1.747 8.647-6.797.03-.149.054-.294.077-.437.195-1.24-.08-2.317-.859-3.286z"/>
+                        </svg>
+                        <h3 class="text-lg font-medium text-white mb-2">PayPal</h3>
+                        <p class="text-gray-400 text-sm mb-4">Pagamento seguro internacional</p>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <p class="text-sm text-gray-300">• Proteção ao comprador</p>
+                            <p class="text-sm text-gray-300">• Aceita cartões e saldo PayPal</p>
+                            <p class="text-sm text-gray-300">• Confirmação instantânea</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações Pessoais -->
+                <div class="mt-6 space-y-4">
+                    <h3 class="text-lg font-medium text-white">Informações Pessoais</h3>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                        <input type="email" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="seu@email.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">CPF</label>
+                        <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-gray-500" placeholder="000.000.000-00" maxlength="14">
+                    </div>
+                </div>
+
+                <!-- Botão de Pagamento -->
+                <div class="mt-8">
+                    <button onclick="processPayment()" class="w-full bg-white text-black py-3 rounded-lg font-bold hover:bg-gray-200 transition-colors">
+                        <span id="paymentButtonText">Finalizar Pagamento - R$ 79,00</span>
+                    </button>
+                    
+                    <div class="flex items-center justify-center mt-4 text-xs text-gray-500">
+                        <span class="mr-2">🔒</span>
+                        Pagamento 100% seguro e criptografado
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voltar -->
+        <div class="text-center mt-8">
+            <button onclick="goBack()" class="text-gray-400 hover:text-white transition-colors">
+                ← Voltar para seleção de planos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Planos disponíveis
+        const plans = {
+            basic: {
+                name: 'Plano Básico',
+                price: 29.00,
+                features: '50 vídeos/mês • HD • Suporte email'
+            },
+            pro: {
+                name: 'Plano Pro',
+                price: 79.00,
+                features: '200 vídeos/mês • HD + 4K • Suporte prioritário'
+            },
+            enterprise: {
+                name: 'Plano Enterprise',
+                price: 199.00,
+                features: 'Ilimitado • Todas qualidades • Suporte 24/7'
+            }
+        };
+
+        // Obter plano selecionado da URL
+        function getSelectedPlan() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('plan') || 'pro';
+        }
+
+        // Atualizar resumo do pedido
+        function updateOrderSummary() {
+            const selectedPlan = getSelectedPlan();
+            const plan = plans[selectedPlan];
+            
+            if (plan) {
+                document.getElementById('planName').textContent = plan.name;
+                document.getElementById('planPrice').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+                document.getElementById('planFeatures').textContent = plan.features;
+                document.getElementById('subtotal').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+                document.getElementById('total').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+                document.getElementById('paymentButtonText').textContent = `Finalizar Pagamento - R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+            }
+        }
+
+        // Alternar método de pagamento
+        function initPaymentMethods() {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const cardForm = document.getElementById('cardForm');
+            const pixForm = document.getElementById('pixForm');
+            const boletoForm = document.getElementById('boletoForm');
+            const paypalForm = document.getElementById('paypalForm');
+            const allForms = [cardForm, pixForm, boletoForm, paypalForm];
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Reset all methods
+                    paymentMethods.forEach(m => {
+                        m.classList.remove('bg-white', 'text-black');
+                        m.classList.add('bg-gray-700', 'text-gray-300');
+                    });
+                    
+                    // Activate selected method
+                    this.classList.remove('bg-gray-700', 'text-gray-300');
+                    this.classList.add('bg-white', 'text-black');
+                    
+                    // Hide all forms
+                    allForms.forEach(form => {
+                        if (form) form.classList.add('hidden');
+                    });
+                    
+                    // Show selected form
+                    const selectedMethod = this.dataset.method;
+                    if (selectedMethod === 'card' && cardForm) {
+                        cardForm.classList.remove('hidden');
+                    } else if (selectedMethod === 'pix' && pixForm) {
+                        pixForm.classList.remove('hidden');
+                    } else if (selectedMethod === 'boleto' && boletoForm) {
+                        boletoForm.classList.remove('hidden');
+                    } else if (selectedMethod === 'paypal' && paypalForm) {
+                        paypalForm.classList.remove('hidden');
+                    }
+                });
+            });
+        }
+
+        // Processar pagamento
+        function processPayment() {
+            const selectedMethodElement = document.querySelector('.payment-method.bg-white');
+            if (!selectedMethodElement) {
+                alert('Por favor, selecione um método de pagamento.');
+                return;
+            }
+            
+            const selectedMethod = selectedMethodElement.dataset.method;
+            const selectedPlan = getSelectedPlan();
+            
+            // Simular processamento
+            const button = document.querySelector('button[onclick="processPayment()"]');
+            button.innerHTML = '<span>Processando...</span>';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                switch(selectedMethod) {
+                    case 'pix':
+                        showPixCode();
+                        break;
+                    case 'boleto':
+                        showBoleto();
+                        break;
+                    case 'paypal':
+                        showPayPal();
+                        break;
+                    default:
+                        showSuccess();
+                }
+            }, 2000);
+        }
+
+        // Mostrar código PIX
+        function showPixCode() {
+            const selectedPlan = getSelectedPlan();
+            window.location.href = `pix-payment.html?plan=${selectedPlan}`;
+        }
+
+        // Mostrar boleto
+        function showBoleto() {
+            alert('Boleto gerado! Você receberá o link por email. Vencimento: 3 dias úteis.');
+        }
+
+        // Mostrar PayPal
+        function showPayPal() {
+            alert('Redirecionando para PayPal...');
+        }
+
+        // Mostrar sucesso
+        function showSuccess() {
+            alert('Pagamento processado com sucesso! Bem-vindo ao seu novo plano!');
+        }
+
+        // Voltar
+        function goBack() {
+            window.history.back();
+        }
+
+        // Formatação de inputs
+        function initInputFormatting() {
+            // Formatação do cartão
+            const cardInput = document.querySelector('input[placeholder="1234 5678 9012 3456"]');
+            if (cardInput) {
+                cardInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s/g, '');
+                    let formattedValue = value.replace(/(.{4})/g, '$1 ').trim();
+                    if (formattedValue.length > 19) formattedValue = formattedValue.substr(0, 19);
+                    e.target.value = formattedValue;
+                });
+            }
+
+            // Formatação da validade
+            const validityInput = document.querySelector('input[placeholder="MM/AA"]');
+            if (validityInput) {
+                validityInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.substr(0, 2) + '/' + value.substr(2, 2);
+                    }
+                    e.target.value = value;
+                });
+            }
+
+            // Formatação do CPF
+            const cpfInput = document.querySelector('input[placeholder="000.000.000-00"]');
+            if (cpfInput) {
+                cpfInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                    value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                    e.target.value = value;
+                });
+            }
+        }
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateOrderSummary();
+            initPaymentMethods();
+            initInputFormatting();
+        });
+    </script>
+</body>
+</html>

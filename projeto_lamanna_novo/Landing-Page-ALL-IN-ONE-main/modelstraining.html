@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos e Treinamento - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+        
+        .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.3s; }
+        .card:hover { border-color: #fff; transform: translateY(-2px); }
+        .icon { width: 100%; height: 120px; background: #333; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; overflow: hidden; }
+        .icon img { width: 100%; height: 100%; object-fit: cover; }
+        .title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .desc { color: #999; font-size: 14px; }
+        
+        .modal-enter {
+            animation: modalSlideIn 0.4s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#000000]">
+
+    <sidebar-component page="modelstraining"></sidebar-component>
+    
+    <div class="flex">
+        <main class="flex-1 p-8 text-white ml-64">
+            <h1 class="text-3xl font-bold text-white mb-8">Modelos e Treinamento</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card" onclick="go('Pollinations AI')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/AI%20robot%20digital%20art?width=300&height=200&seed=1" alt="Pollinations AI"></div>
+                <div class="title">Pollinations AI</div>
+                <div class="desc">Modelo padrão para geração de imagens</div>
+            </div>
+            <div class="card" onclick="go('FLUX')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/futuristic%20flux%20energy?width=300&height=200&seed=2" alt="FLUX"></div>
+                <div class="title">FLUX</div>
+                <div class="desc">Modelo avançado de alta qualidade</div>
+            </div>
+            <div class="card" onclick="go('Stable Diffusion')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/stable%20diffusion%20neural%20network?width=300&height=200&seed=3" alt="Stable Diffusion"></div>
+                <div class="title">Stable Diffusion</div>
+                <div class="desc">Modelo versátil para diversos estilos</div>
+            </div>
+            <div class="card" onclick="go('DALL-E')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/DALL-E%20OpenAI%20creative%20art?width=300&height=200&seed=4" alt="DALL-E"></div>
+                <div class="title">DALL-E</div>
+                <div class="desc">Modelo criativo da OpenAI</div>
+            </div>
+            <div class="card" onclick="go('Midjourney')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/midjourney%20artistic%20style?width=300&height=200&seed=5" alt="Midjourney"></div>
+                <div class="title">Midjourney</div>
+                <div class="desc">Modelo artístico premium</div>
+            </div>
+            <div class="card" onclick="go('Leonardo AI')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/Leonardo%20da%20Vinci%20AI%20art?width=300&height=200&seed=6" alt="Leonardo AI"></div>
+                <div class="title">Leonardo AI</div>
+                <div class="desc">Modelo profissional para criadores</div>
+            </div>
+            <div class="card" onclick="go('SDXL 1.0')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/SDXL%20stable%20diffusion%20XL?width=300&height=200&seed=7" alt="SDXL 1.0"></div>
+                <div class="title">SDXL 1.0</div>
+                <div class="desc">Stable Diffusion XL versão 1.0</div>
+            </div>
+            <div class="card" onclick="go('Vintage Style Photography')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/vintage%20retro%20photography%20film?width=300&height=200&seed=8" alt="Vintage Style Photography"></div>
+                <div class="title">Vintage Style Photography</div>
+                <div class="desc">Fotografia vintage com charme retrô</div>
+            </div>
+            <div class="card" onclick="go('PhotoReal')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/photorealistic%20portrait%20photography?width=300&height=200&seed=9" alt="PhotoReal"></div>
+                <div class="title">PhotoReal</div>
+                <div class="desc">Imagens fotorrealistas profissionais</div>
+            </div>
+            <div class="card" onclick="go('DreamShaper v7')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/dreamshaper%20artistic%20fantasy?width=300&height=200&seed=10" alt="DreamShaper v7"></div>
+                <div class="title">DreamShaper v7</div>
+                <div class="desc">Versatilidade para diversos estilos</div>
+            </div>
+            <div class="card" onclick="go('Absolute Reality v1.6')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/absolute%20reality%20hyperrealistic?width=300&height=200&seed=11" alt="Absolute Reality v1.6"></div>
+                <div class="title">Absolute Reality v1.6</div>
+                <div class="desc">Realismo absoluto com detalhes</div>
+            </div>
+            <div class="card" onclick="go('3D Animation Style')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/3D%20animation%20pixar%20style?width=300&height=200&seed=12" alt="3D Animation Style"></div>
+                <div class="title">3D Animation Style</div>
+                <div class="desc">Estilo de animação 3D moderno</div>
+            </div>
+            <div class="card" onclick="go('Lucid Origin')">
+                <div class="icon"><img src="https://image.pollinations.ai/prompt/premium%20AI%20neural%20network%20golden%20circuits?width=300&height=200&seed=999" alt="Lucid Origin"></div>
+                <div class="title">Lucid Origin</div>
+                <div class="desc">Modelo premium com qualidade excepcional</div>
+            </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal -->
+    <div id="modelModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center">
+        <div id="modalBox" class="bg-[#1a1a1a] rounded-lg p-6 max-w-md w-full mx-4 modal-enter" style="border: 1px solid rgba(128, 128, 128, 0.3);">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-xl font-bold text-white"></h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="modalImage" class="w-full h-32 bg-[#2a2a2a] rounded-lg mb-4 overflow-hidden"></div>
+            <div id="modalDescription" class="text-gray-300 mb-4"></div>
+            <div class="mb-4">
+                <h4 class="text-sm font-semibold text-white mb-2">Especificações:</h4>
+                <ul id="modalSpecs" class="text-sm text-gray-400 space-y-1"></ul>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 px-4 py-2 bg-[#2a2a2a] text-white rounded-lg hover:bg-[#3a3a3a]">Cancelar</button>
+                <button onclick="useModel()" class="flex-1 px-4 py-2 bg-white text-black rounded-lg hover:bg-gray-200">Usar Modelo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedModelName = '';
+        
+        const modelDetails = {
+            'Pollinations AI': {
+                description: 'Modelo padrão para geração de imagens com boa qualidade e velocidade equilibrada.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Rápida', 'Estilo: Versátil', 'Qualidade: Alta']
+            },
+            'FLUX': {
+                description: 'Modelo avançado de alta qualidade com resultados excepcionais e detalhamento superior.',
+                specs: ['Resolução: Até 2048x2048', 'Velocidade: Média', 'Estilo: Realista', 'Qualidade: Premium']
+            },
+            'Stable Diffusion': {
+                description: 'Modelo versátil para diversos estilos artísticos com excelente controle criativo.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Rápida', 'Estilo: Artístico', 'Qualidade: Alta']
+            },
+            'DALL-E': {
+                description: 'Modelo criativo da OpenAI especializado em interpretação de prompts complexos.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Média', 'Estilo: Criativo', 'Qualidade: Premium']
+            },
+            'Midjourney': {
+                description: 'Modelo artístico premium focado em criações visuais impressionantes e únicas.',
+                specs: ['Resolução: Até 1792x1024', 'Velocidade: Lenta', 'Estilo: Artístico', 'Qualidade: Premium']
+            },
+            'Leonardo AI': {
+                description: 'Modelo profissional para criadores com controles avançados e resultados consistentes.',
+                specs: ['Resolução: Até 1536x1536', 'Velocidade: Média', 'Estilo: Profissional', 'Qualidade: Premium']
+            },
+            'SDXL 1.0': {
+                description: 'Stable Diffusion XL versão 1.0 com melhor qualidade e detalhamento.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Média', 'Estilo: Realista', 'Qualidade: Alta']
+            },
+            'Vintage Style Photography': {
+                description: 'Fotografia vintage com charme retrô e estética nostálgica autêntica.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Rápida', 'Estilo: Vintage', 'Qualidade: Alta']
+            },
+            'PhotoReal': {
+                description: 'Imagens fotorrealistas profissionais com qualidade de estúdio.',
+                specs: ['Resolução: Até 1536x1536', 'Velocidade: Lenta', 'Estilo: Fotorrealista', 'Qualidade: Premium']
+            },
+            'DreamShaper v7': {
+                description: 'Versatilidade para diversos estilos com excelente adaptabilidade criativa.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Rápida', 'Estilo: Versátil', 'Qualidade: Alta']
+            },
+            'Absolute Reality v1.6': {
+                description: 'Realismo absoluto com detalhes impressionantes e precisão fotográfica.',
+                specs: ['Resolução: Até 1536x1536', 'Velocidade: Média', 'Estilo: Hiper-realista', 'Qualidade: Premium']
+            },
+            '3D Animation Style': {
+                description: 'Estilo de animação 3D moderno com renderização profissional.',
+                specs: ['Resolução: Até 1024x1024', 'Velocidade: Média', 'Estilo: 3D/Animação', 'Qualidade: Alta']
+            },
+            'Lucid Origin': {
+                description: 'Modelo premium com qualidade excepcional. Imagens belas, autênticas e confiáveis a cada geração.',
+                specs: ['Resolução: Até 4K Ultra', 'Velocidade: Otimizada', 'Estilo: Premium', 'Qualidade: Excepcional']
+            }
+        };
+        
+        function go(model) {
+            selectedModelName = model;
+            showModal(model);
+        }
+        
+        function showModal(model) {
+            const modal = document.getElementById('modelModal');
+            const modalBox = document.getElementById('modalBox');
+            const title = document.getElementById('modalTitle');
+            const image = document.getElementById('modalImage');
+            const description = document.getElementById('modalDescription');
+            const specs = document.getElementById('modalSpecs');
+            
+            const details = modelDetails[model];
+            
+            title.textContent = model;
+            description.textContent = details.description;
+            
+            // Adicionar imagem do modelo
+            const imgSrc = document.querySelector(`[onclick="go('${model}')"] img`).src;
+            image.innerHTML = `<img src="${imgSrc}" class="w-full h-full object-cover" alt="${model}">`;
+            
+            // Adicionar especificações
+            specs.innerHTML = details.specs.map(spec => `<li>• ${spec}</li>`).join('');
+            
+            // Mostrar modal com animação
+            modal.classList.remove('hidden');
+            modalBox.classList.remove('modal-enter');
+            setTimeout(() => {
+                modalBox.classList.add('modal-enter');
+            }, 10);
+        }
+        
+        function closeModal() {
+            document.getElementById('modelModal').classList.add('hidden');
+        }
+        
+        function useModel() {
+            localStorage.setItem('selectedModel', selectedModelName);
+            window.location.href = 'image.html';
+        }
+    </script>
+</body>
+</html>

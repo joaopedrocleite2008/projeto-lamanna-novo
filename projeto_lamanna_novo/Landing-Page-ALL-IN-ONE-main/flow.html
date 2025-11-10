@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flow State - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <script src="history-manager.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+    </style>
+</head>
+<body class="bg-[#000000]">
+
+    <sidebar-component page="flow"></sidebar-component>
+    
+    <div class="flex">
+        <!-- Settings Sidebar -->
+        <aside class="w-80 bg-[#1a1a1a] p-4 overflow-y-auto h-screen ml-64" style="border-right: 1px solid rgba(128, 128, 128, 0.3);">
+            <div class="space-y-6">
+                <!-- Prompt Section -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Descrição da Imagem</h3>
+                    <textarea id="imagePrompt" placeholder="Ex: um gato fofo, arte digital, cores vibrantes..." class="w-full p-3 text-sm bg-[#2a2a2a] text-white rounded border" style="border-color: rgba(128, 128, 128, 0.3); min-height: 80px; resize: vertical;"></textarea>
+                </div>
+
+                <!-- Style Presets -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Estilo</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded style-btn active" data-style="realistic">Realista</button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="anime">Anime</button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="digital-art">Arte Digital</button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="oil-painting">Pintura</button>
+                    </div>
+                </div>
+
+                <!-- Dimensions -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Dimensões</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded dimension-btn active" data-dimension="1024x1024">
+                            <div class="w-6 h-6 bg-white/20 rounded mb-1 mx-auto"></div>
+                            1:1
+                        </button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded dimension-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-dimension="1024x768">
+                            <div class="w-8 h-6 bg-white/20 rounded mb-1 mx-auto"></div>
+                            4:3
+                        </button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded dimension-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-dimension="768x1024">
+                            <div class="w-6 h-8 bg-white/20 rounded mb-1 mx-auto"></div>
+                            3:4
+                        </button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded dimension-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-dimension="1920x1080">
+                            <div class="w-8 h-4 bg-white/20 rounded mb-1 mx-auto"></div>
+                            16:9
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quality Settings -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Qualidade</h3>
+                    <div class="space-y-2">
+                        <button class="w-full px-3 py-2 text-sm border-2 text-white rounded quality-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-quality="draft">Rascunho</button>
+                        <button class="w-full px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded quality-btn active" data-quality="standard">Padrão</button>
+                        <button class="w-full px-3 py-2 text-sm border-2 text-white rounded quality-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-quality="high">Alta</button>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Configurações Avançadas</h3>
+                    
+                    <!-- Creativity -->
+                    <div class="mb-4">
+                        <label class="text-xs text-gray-400 mb-1 block">Criatividade</label>
+                        <input type="range" id="creativity" min="1" max="10" value="7" class="w-full">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>Conservador</span>
+                            <span>Criativo</span>
+                        </div>
+                    </div>
+
+                    <!-- Seed -->
+                    <div class="mb-4">
+                        <label class="text-xs text-gray-400 mb-1 block">Seed (opcional)</label>
+                        <input type="number" id="seed" placeholder="Ex: 12345" class="w-full p-2 text-sm bg-[#2a2a2a] text-white rounded border" style="border-color: rgba(128, 128, 128, 0.3);">
+                    </div>
+
+                    <!-- Negative Prompt -->
+                    <div class="mb-4">
+                        <label class="text-xs text-gray-400 mb-1 block">Prompt Negativo</label>
+                        <textarea id="negativePrompt" placeholder="Ex: baixa qualidade, desfocado..." class="w-full p-2 text-sm bg-[#2a2a2a] text-white rounded border" style="border-color: rgba(128, 128, 128, 0.3); min-height: 60px; resize: vertical;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Quantidade</h3>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded count-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-count="1">1</button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded count-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-count="2">2</button>
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded count-btn active" data-count="4">4</button>
+                        <button class="px-3 py-2 text-sm border-2 text-white rounded count-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-count="8">8</button>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div>
+                    <div class="space-y-2">
+                        <button id="clearPrompt" class="w-full px-3 py-2 text-sm bg-[#2a2a2a] text-white rounded hover:bg-[#3a3a3a]" style="border: 1px solid rgba(128, 128, 128, 0.3);">Limpar Prompt</button>
+                        <button id="generateImages" class="w-full px-3 py-2 text-sm bg-white text-black rounded hover:bg-gray-200">Gerar Imagens</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="flex-1 p-8 text-white overflow-y-auto h-screen">
+            <h1 class="text-2xl font-bold text-white mb-6">Flow State - Geração Múltipla</h1>
+            
+            <div class="mb-4">
+                <p class="text-gray-400 text-sm">Gere múltiplas variações de imagens com configurações avançadas.</p>
+            </div>
+
+            <!-- Generated Images Grid -->
+            <div id="imagesGrid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Placeholder for generated images -->
+            </div>
+            
+            <!-- Example Gallery -->
+            <div class="mt-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative group cursor-pointer" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                        <img src="https://image.pollinations.ai/prompt/beautiful%20landscape%20digital%20art?width=512&height=512&seed=1" alt="Exemplo 1" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="text-center">
+                                <button onclick="downloadImage('https://image.pollinations.ai/prompt/beautiful%20landscape%20digital%20art?width=512&height=512&seed=1', 'exemplo-1')" class="px-3 py-1 bg-white text-black rounded text-sm mb-2 hover:bg-gray-200">Download</button>
+                                <div class="text-white text-xs px-2">Paisagem digital</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative group cursor-pointer" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                        <img src="https://image.pollinations.ai/prompt/cyberpunk%20city%20neon%20lights?width=512&height=512&seed=2" alt="Exemplo 2" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="text-center">
+                                <button onclick="downloadImage('https://image.pollinations.ai/prompt/cyberpunk%20city%20neon%20lights?width=512&height=512&seed=2', 'exemplo-2')" class="px-3 py-1 bg-white text-black rounded text-sm mb-2 hover:bg-gray-200">Download</button>
+                                <div class="text-white text-xs px-2">Cidade cyberpunk</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative group cursor-pointer" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                        <img src="https://image.pollinations.ai/prompt/fantasy%20dragon%20artwork?width=512&height=512&seed=3" alt="Exemplo 3" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="text-center">
+                                <button onclick="downloadImage('https://image.pollinations.ai/prompt/fantasy%20dragon%20artwork?width=512&height=512&seed=3', 'exemplo-3')" class="px-3 py-1 bg-white text-black rounded text-sm mb-2 hover:bg-gray-200">Download</button>
+                                <div class="text-white text-xs px-2">Dragão fantasia</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative group cursor-pointer" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                        <img src="https://image.pollinations.ai/prompt/space%20astronaut%20realistic?width=512&height=512&seed=4" alt="Exemplo 4" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="text-center">
+                                <button onclick="downloadImage('https://image.pollinations.ai/prompt/space%20astronaut%20realistic?width=512&height=512&seed=4', 'exemplo-4')" class="px-3 py-1 bg-white text-black rounded text-sm mb-2 hover:bg-gray-200">Download</button>
+                                <div class="text-white text-xs px-2">Astronauta espacial</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentSettings = {
+            style: 'realistic',
+            dimension: '1024x1024',
+            quality: 'standard',
+            count: 4,
+            creativity: 7,
+            seed: null,
+            negativePrompt: ''
+        };
+
+        function setupButtonGroups() {
+            // Style buttons
+            document.querySelectorAll('.style-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.style-btn').forEach(b => {
+                        b.classList.remove('active', 'border-white', 'bg-white/10');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                    });
+                    btn.classList.add('active', 'border-white', 'bg-white/10');
+                    btn.style.borderColor = '#FFFFFF';
+                    currentSettings.style = btn.dataset.style;
+                });
+            });
+
+            // Dimension buttons
+            document.querySelectorAll('.dimension-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dimension-btn').forEach(b => {
+                        b.classList.remove('active', 'border-white', 'bg-white/10');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                    });
+                    btn.classList.add('active', 'border-white', 'bg-white/10');
+                    btn.style.borderColor = '#FFFFFF';
+                    currentSettings.dimension = btn.dataset.dimension;
+                });
+            });
+
+            // Quality buttons
+            document.querySelectorAll('.quality-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.quality-btn').forEach(b => {
+                        b.classList.remove('active', 'border-white', 'bg-white/10');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                    });
+                    btn.classList.add('active', 'border-white', 'bg-white/10');
+                    btn.style.borderColor = '#FFFFFF';
+                    currentSettings.quality = btn.dataset.quality;
+                });
+            });
+
+            // Count buttons
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.count-btn').forEach(b => {
+                        b.classList.remove('active', 'border-white', 'bg-white/10');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                    });
+                    btn.classList.add('active', 'border-white', 'bg-white/10');
+                    btn.style.borderColor = '#FFFFFF';
+                    currentSettings.count = parseInt(btn.dataset.count);
+                });
+            });
+        }
+
+        async function generateImages() {
+            const prompt = document.getElementById('imagePrompt').value.trim();
+            if (!prompt) return alert('Digite um prompt!');
+
+            const imagesGrid = document.getElementById('imagesGrid');
+            imagesGrid.innerHTML = '';
+
+            for (let i = 0; i < currentSettings.count; i++) {
+                const seed = Math.floor(Math.random() * 1000000);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}`;
+                
+                // Adicionar ao array global
+                if (!window.generatedImages) window.generatedImages = [];
+                window.generatedImages.push({
+                    url: imageUrl,
+                    prompt: prompt,
+                    timestamp: Date.now()
+                });
+                console.log('✅ FLOW ADICIONADA:', prompt);
+                
+                addImageToGrid(imageUrl, prompt, i);
+            }
+        }
+
+
+
+        function addImageToGrid(imageUrl, prompt, index) {
+            const imagesGrid = document.getElementById('imagesGrid');
+            
+            const imageCard = document.createElement('div');
+            imageCard.className = 'aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative group cursor-pointer';
+            imageCard.style.border = '2px solid rgba(128, 128, 128, 0.3)';
+            
+            imageCard.innerHTML = `
+                <img src="${imageUrl}" alt="Generated image ${index + 1}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div class="text-center">
+                        <button onclick="downloadImage('${imageUrl}', ${index})" class="px-3 py-1 bg-white text-black rounded text-sm mb-2 hover:bg-gray-200">Download</button>
+                        <div class="text-white text-xs px-2">${prompt}</div>
+                    </div>
+                </div>
+            `;
+            
+            imagesGrid.appendChild(imageCard);
+        }
+
+        function downloadImage(url, index) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `flow-state-image-${index + 1}.jpg`;
+            link.click();
+        }
+
+        // Inicializar array global
+        window.generatedImages = window.generatedImages || [];
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupButtonGroups();
+            
+            document.getElementById('generateImages').addEventListener('click', generateImages);
+            
+            document.getElementById('clearPrompt').addEventListener('click', () => {
+                document.getElementById('imagePrompt').value = '';
+                document.getElementById('negativePrompt').value = '';
+                document.getElementById('seed').value = '';
+            });
+        });
+    </script>
+</body>
+</html>

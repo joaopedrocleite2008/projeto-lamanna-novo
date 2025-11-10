@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Generation - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <script src="history-manager.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1C1C22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A4A52;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A5A62;
+        }
+    </style>
+</head>
+<body class="bg-[#0B0B0F]">
+
+    <sidebar-component page="image"></sidebar-component>
+    
+    <div class="flex">
+        <!-- Settings Sidebar -->
+        <aside class="w-80 bg-[#1a1a1a] p-4 overflow-y-auto h-screen ml-64 border-r" style="border-color: rgba(128, 128, 128, 0.3);">
+            <div class="space-y-6">
+                <!-- Model Section -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Modelo de IA</h3>
+                    <select id="modelSelect" class="w-full bg-[#2a2a2a] border border-gray-600 rounded-lg p-3 text-white">
+                        <option value="Pollinations AI">Pollinations AI</option>
+                        <option value="FLUX">FLUX</option>
+                        <option value="Stable Diffusion">Stable Diffusion</option>
+                        <option value="DALL-E">DALL-E</option>
+                        <option value="Midjourney">Midjourney</option>
+                        <option value="Leonardo AI">Leonardo AI</option>
+                        <option value="SDXL 1.0">SDXL 1.0</option>
+                        <option value="Vintage Style Photography">Vintage Style Photography</option>
+                        <option value="PhotoReal">PhotoReal</option>
+                        <option value="DreamShaper v7">DreamShaper v7</option>
+                        <option value="Absolute Reality v1.6">Absolute Reality v1.6</option>
+                        <option value="3D Animation Style">3D Animation Style</option>
+                        <option value="Lucid Origin">Lucid Origin</option>
+                    </select>
+                </div>
+
+                <!-- Generation Mode -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Modo de Geração</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded mode-btn">Rápido</button>
+                        <button class="px-3 py-2 text-sm border-2 rounded mode-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Ultra</button>
+                    </div>
+                </div>
+
+                <!-- Dimensions -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Dimensões da Imagem</h3>
+                    <div class="grid grid-cols-4 gap-2 mb-3">
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">2:3</button>
+                        <button class="aspect-square border-2 border-white bg-white/10 rounded flex flex-col items-center justify-center text-xs text-white dimension-btn">1:1</button>
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">16:9</button>
+                        <button class="aspect-square border-2 rounded flex flex-col items-center justify-center text-xs dimension-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">Custom</button>
+                    </div>
+                </div>
+
+                <!-- Number of Images -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Número de imagens</h3>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="px-3 py-2 text-sm border-2 rounded quantity-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">1</button>
+                        <button class="px-3 py-2 text-sm border-2 rounded quantity-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">2</button>
+                        <button class="px-3 py-2 text-sm border-2 rounded quantity-btn" style="border-color: rgba(128, 128, 128, 0.3); color: #FFFFFF;">3</button>
+                        <button class="px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded quantity-btn">4</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="flex-1 p-8 text-white">
+            <h1 class="text-2xl font-bold text-white mb-6">Geração de Imagens</h1>
+            
+            <!-- Prompt Input -->
+            <div class="mb-6">
+                <div class="flex items-center bg-[#2a2a2a] rounded-lg p-3" style="border: 1px solid rgba(128, 128, 128, 0.3);">
+                    <input 
+                        type="text" 
+                        id="promptInput" 
+                        placeholder="Digite seu prompt aqui..." 
+                        class="flex-1 bg-transparent text-white outline-none"
+                    >
+                    <button 
+                        onclick="gerar()" 
+                        class="ml-3 bg-white text-black px-6 py-2 rounded-lg transition-colors hover:bg-gray-200"
+                    >
+                        Gerar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generated Images -->
+            <div class="mb-4">
+                <h2 class="text-lg font-semibold text-white mb-4">Imagens Geradas</h2>
+                <div id="imageGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    <!-- Images will be inserted here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function gerar() {
+            const prompt = document.getElementById('promptInput').value.trim();
+            if (!prompt) return alert('Digite um prompt!');
+            
+            const imageGrid = document.getElementById('imageGrid');
+            const selectedQuantity = parseInt(document.querySelector('.quantity-btn.border-white')?.textContent || '4');
+            
+            imageGrid.innerHTML = '';
+            
+            for (let i = 0; i < selectedQuantity; i++) {
+                const seed = Math.floor(Math.random() * 1000000);
+                const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}`;
+                
+                // Salvar no sessionStorage
+                try {
+                    let history = JSON.parse(sessionStorage.getItem('images') || '[]');
+                    history.push({ url: imageUrl, prompt: prompt, time: new Date().toLocaleString() });
+                    sessionStorage.setItem('images', JSON.stringify(history));
+                    console.log('SALVO:', prompt);
+                } catch(e) {
+                    console.error('Erro ao salvar:', e);
+                }
+                
+                const imageCard = document.createElement('div');
+                imageCard.className = 'bg-[#1a1a1a] rounded-lg overflow-hidden';
+                imageCard.innerHTML = `
+                    <div class="aspect-square">
+                        <img src="${imageUrl}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-3">
+                        <p class="text-sm text-gray-300 truncate">${prompt}</p>
+                    </div>
+                `;
+                
+                imageGrid.appendChild(imageCard);
+            }
+        }
+
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mode buttons
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.mode-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            // Dimension buttons
+            document.querySelectorAll('.dimension-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dimension-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            // Quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.quantity-btn').forEach(b => {
+                        b.classList.remove('border-white', 'bg-white/10', 'text-white');
+                        b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                        b.style.color = '#FFFFFF';
+                    });
+                    btn.classList.add('border-white', 'bg-white/10', 'text-white');
+                    btn.style.borderColor = '#FFFFFF';
+                });
+            });
+            
+            // Carregar modelo selecionado
+            const selectedModel = localStorage.getItem('selectedModel');
+            if (selectedModel) {
+                document.getElementById('modelSelect').value = selectedModel;
+                // Limpar seleção após usar
+                localStorage.removeItem('selectedModel');
+            }
+            
+            if (typeof initSidebar === 'function') {
+                initSidebar('image');
+            }
+        });
+    </script>
+</body>
+</html>

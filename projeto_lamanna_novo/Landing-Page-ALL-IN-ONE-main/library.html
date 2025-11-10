@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <script src="history-manager.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+    </style>
+</head>
+<body class="bg-[#000000]">
+
+    <sidebar-component page="library"></sidebar-component>
+    
+    <div class="flex">
+        <main class="flex-1 p-8 text-white ml-64">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-white">Biblioteca de Conteúdo</h1>
+                <div class="flex gap-2">
+                    <button onclick="loadHistory()" class="bg-white text-black px-4 py-2 rounded text-sm hover:bg-gray-200">
+                        🔄 Atualizar
+                    </button>
+                    <button onclick="clearHistory()" class="bg-red-600 text-white px-4 py-2 rounded text-sm hover:bg-red-700">
+                        🗑️ Limpar
+                    </button>
+                </div>
+            </div>
+            
+            <div id="historyInfo" class="mb-4 text-sm text-gray-400"></div>
+            
+            <div id="historyGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                <!-- Imagens do histórico aparecerão aqui -->
+            </div>
+            
+            <script>
+                function loadHistory() {
+                    const history = JSON.parse(sessionStorage.getItem('images') || '[]');
+                    const historyGrid = document.getElementById('historyGrid');
+                    const historyInfo = document.getElementById('historyInfo');
+                    
+                    const imageCount = history.filter(item => !item.type || item.type === 'image').length;
+                    const videoCount = history.filter(item => item.type === 'video').length;
+                    
+                    console.log('CARREGANDO:', history.length, 'itens');
+                    historyInfo.textContent = `${imageCount} imagens, ${videoCount} vídeos | ${new Date().toLocaleTimeString()}`;
+                    
+                    if (history.length === 0) {
+                        historyGrid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-400">Nenhum conteúdo gerado ainda</div>';
+                        return;
+                    }
+                    
+                    historyGrid.innerHTML = history.slice().reverse().map(item => {
+                        if (item.type === 'video') {
+                            return `
+                                <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden relative cursor-pointer" style="border: 2px solid rgba(128, 128, 128, 0.3);" onclick="playVideo('${item.url}')">
+                                    <img src="${item.thumbnail || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuKWtjwvdGV4dD48L3N2Zz4='}" class="w-full h-full object-cover" alt="${item.prompt}">
+                                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                        <div class="text-white text-2xl">▶</div>
+                                    </div>
+                                    <div class="absolute top-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                                        🎥
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            return `
+                                <div class="aspect-square bg-[#1a1a1a] rounded-lg overflow-hidden" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                                    <img src="${item.url}" class="w-full h-full object-cover" alt="${item.prompt}">
+                                </div>
+                            `;
+                        }
+                    }).join('');
+                }
+                
+                function clearHistory() {
+                    sessionStorage.removeItem('images');
+                    loadHistory();
+                }
+                
+                function playVideo(url) {
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black/80 flex items-center justify-center z-50';
+                    modal.innerHTML = `
+                        <div class="relative max-w-4xl w-full mx-4">
+                            <video class="w-full rounded-lg" controls autoplay>
+                                <source src="${url}" type="video/mp4">
+                            </video>
+                            <button onclick="this.parentElement.parentElement.remove()" class="absolute top-2 right-2 bg-black/70 text-white px-3 py-1 rounded hover:bg-black/90">
+                                ✕
+                            </button>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                }
+                
+                document.addEventListener('DOMContentLoaded', loadHistory);
+                setInterval(loadHistory, 1000);
+            </script>
+        </main>
+    </div>
+</body>
+</html>

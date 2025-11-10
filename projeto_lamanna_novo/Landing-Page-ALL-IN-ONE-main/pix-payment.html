@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllInOne - Pagamento PIX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #666666;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #808080;
+        }
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-black min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <svg class="w-24 h-10 mx-auto mb-4" viewBox="0 0 512 200" fill="none">
+                <rect width="512" height="200" fill="#32BCAD"/>
+                <path d="M85.5 40h341c25.1 0 45.5 20.4 45.5 45.5v29c0 25.1-20.4 45.5-45.5 45.5h-341C60.4 160 40 139.6 40 114.5v-29C40 60.4 60.4 40 85.5 40z" fill="white"/>
+                <path d="M155.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                <path d="M195.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                <path d="M235.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                <path d="M275.3 89.4l-12.8 12.8c-2.4 2.4-6.3 2.4-8.7 0l-12.8-12.8c-2.4-2.4-2.4-6.3 0-8.7l12.8-12.8c2.4-2.4 6.3-2.4 8.7 0l12.8 12.8c2.4 2.4 2.4 6.3 0 8.7z" fill="#32BCAD"/>
+                <text x="320" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#32BCAD">PIX</text>
+            </svg>
+            <h1 class="text-3xl font-bold text-white mb-2">Pagamento via PIX</h1>
+            <p class="text-gray-400">Escaneie o QR Code ou copie o código para finalizar seu pagamento</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- QR Code -->
+            <div class="bg-gray-900 rounded-lg p-6 border border-gray-700 text-center">
+                <h2 class="text-xl font-bold text-white mb-6">QR Code PIX</h2>
+                
+                <div class="qr-code mx-auto mb-6">
+                    <!-- QR Code realista -->
+                    <svg width="200" height="200" viewBox="0 0 210 210">
+                        <rect width="210" height="210" fill="white"/>
+                        <g fill="black">
+                            <!-- Marcadores de posição (cantos) -->
+                            <!-- Canto superior esquerdo -->
+                            <rect x="10" y="10" width="70" height="70"/>
+                            <rect x="20" y="20" width="50" height="50" fill="white"/>
+                            <rect x="30" y="30" width="30" height="30"/>
+                            <!-- Canto superior direito -->
+                            <rect x="130" y="10" width="70" height="70"/>
+                            <rect x="140" y="20" width="50" height="50" fill="white"/>
+                            <rect x="150" y="150" width="30" height="30"/>
+                            <!-- Canto inferior esquerdo -->
+                            <rect x="10" y="130" width="70" height="70"/>
+                            <rect x="20" y="140" width="50" height="50" fill="white"/>
+                            <rect x="30" y="150" width="30" height="30"/>
+                            
+                            <!-- Separadores -->
+                            <rect x="90" y="10" width="10" height="10"/>
+                            <rect x="90" y="30" width="10" height="10"/>
+                            <rect x="90" y="50" width="10" height="10"/>
+                            <rect x="90" y="70" width="10" height="10"/>
+                            <rect x="10" y="90" width="10" height="10"/>
+                            <rect x="30" y="90" width="10" height="10"/>
+                            <rect x="50" y="90" width="10" height="10"/>
+                            <rect x="70" y="90" width="10" height="10"/>
+                            
+                            <!-- Marcador de alinhamento central -->
+                            <rect x="90" y="90" width="30" height="30"/>
+                            <rect x="95" y="95" width="20" height="20" fill="white"/>
+                            <rect x="100" y="100" width="10" height="10"/>
+                            
+                            <!-- Dados simulados (padrão denso) -->
+                            <rect x="130" y="90" width="10" height="10"/>
+                            <rect x="150" y="90" width="10" height="10"/>
+                            <rect x="170" y="90" width="10" height="10"/>
+                            <rect x="190" y="90" width="10" height="10"/>
+                            <rect x="90" y="130" width="10" height="10"/>
+                            <rect x="90" y="150" width="10" height="10"/>
+                            <rect x="90" y="170" width="10" height="10"/>
+                            <rect x="90" y="190" width="10" height="10"/>
+                            
+                            <!-- Mais dados -->
+                            <rect x="110" y="110" width="10" height="10"/>
+                            <rect x="130" y="110" width="10" height="10"/>
+                            <rect x="150" y="110" width="10" height="10"/>
+                            <rect x="170" y="110" width="10" height="10"/>
+                            <rect x="190" y="110" width="10" height="10"/>
+                            <rect x="110" y="130" width="10" height="10"/>
+                            <rect x="110" y="150" width="10" height="10"/>
+                            <rect x="110" y="170" width="10" height="10"/>
+                            <rect x="110" y="190" width="10" height="10"/>
+                            <rect x="130" y="130" width="10" height="10"/>
+                            <rect x="150" y="130" width="10" height="10"/>
+                            <rect x="170" y="130" width="10" height="10"/>
+                            <rect x="190" y="130" width="10" height="10"/>
+                            <rect x="130" y="150" width="10" height="10"/>
+                            <rect x="170" y="150" width="10" height="10"/>
+                            <rect x="190" y="150" width="10" height="10"/>
+                            <rect x="130" y="170" width="10" height="10"/>
+                            <rect x="150" y="170" width="10" height="10"/>
+                            <rect x="190" y="170" width="10" height="10"/>
+                            <rect x="130" y="190" width="10" height="10"/>
+                            <rect x="150" y="190" width="10" height="10"/>
+                            <rect x="170" y="190" width="10" height="10"/>
+                            
+                            <!-- Padrões adicionais para realismo -->
+                            <rect x="110" y="10" width="10" height="10"/>
+                            <rect x="110" y="30" width="10" height="10"/>
+                            <rect x="110" y="50" width="10" height="10"/>
+                            <rect x="110" y="70" width="10" height="10"/>
+                            <rect x="10" y="110" width="10" height="10"/>
+                            <rect x="30" y="110" width="10" height="10"/>
+                            <rect x="50" y="110" width="10" height="10"/>
+                            <rect x="70" y="110" width="10" height="10"/>
+                        </g>
+                    </svg>
+                </div>
+                
+                <p class="text-sm text-gray-400 mb-4">
+                    Abra o app do seu banco e escaneie o código
+                </p>
+                
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm text-gray-400">Valor:</span>
+                        <span class="text-lg font-bold text-white" id="pixAmount">R$ 79,00</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-400">Beneficiário:</span>
+                        <span class="text-sm text-white">AllInOne Ltda</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Código PIX -->
+            <div class="bg-gray-900 rounded-lg p-6 border border-gray-700">
+                <h2 class="text-xl font-bold text-white mb-6">Código PIX Copia e Cola</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                        Copie o código abaixo:
+                    </label>
+                    <div class="bg-gray-800 border border-gray-600 rounded-lg p-3 relative">
+                        <textarea 
+                            id="pixCode" 
+                            readonly 
+                            class="w-full bg-transparent text-white text-sm resize-none h-24 focus:outline-none"
+                        >00020126580014BR.GOV.BCB.PIX013636c4b8c4-4c4c-4c4c-4c4c-4c4c4c4c4c4c52040000530398654079.005802BR5913AllInOne Ltda6009SAO PAULO62070503***6304A1B2</textarea>
+                        <button 
+                            onclick="copyPixCode()" 
+                            class="absolute top-2 right-2 bg-white text-black px-3 py-1 rounded text-xs font-medium hover:bg-gray-200 transition-colors"
+                        >
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                    <div class="bg-gray-800 rounded-lg p-4">
+                        <h3 class="font-medium text-white mb-2">Como pagar:</h3>
+                        <ol class="text-sm text-gray-300 space-y-1">
+                            <li>1. Copie o código PIX acima</li>
+                            <li>2. Abra o app do seu banco</li>
+                            <li>3. Escolha a opção PIX</li>
+                            <li>4. Cole o código copiado</li>
+                            <li>5. Confirme o pagamento</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-green-900/20 border border-green-700 rounded-lg p-4">
+                        <div class="flex items-center text-green-400 mb-2">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="font-medium">Pagamento Seguro</span>
+                        </div>
+                        <p class="text-sm text-green-300">
+                            Seu pagamento será confirmado automaticamente em até 2 minutos
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="bg-yellow-900/20 border border-yellow-700 rounded-lg p-4 mb-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-yellow-300 font-medium">Tempo restante:</span>
+                        <span class="text-yellow-300 font-bold text-lg" id="timer">14:59</span>
+                    </div>
+                    <p class="text-xs text-yellow-400 mt-1">
+                        Este código expira em 15 minutos
+                    </p>
+                </div>
+
+                <!-- Status do Pagamento -->
+                <div id="paymentStatus" class="bg-gray-800 rounded-lg p-4 text-center">
+                    <div class="animate-spin w-6 h-6 border-2 border-gray-600 border-t-white rounded-full mx-auto mb-2"></div>
+                    <p class="text-sm text-gray-400">Aguardando pagamento...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-8 justify-center">
+            <button onclick="checkPayment()" class="bg-white text-black px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                Verificar Pagamento
+            </button>
+            <button onclick="goBack()" class="bg-gray-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-600 transition-colors">
+                Voltar ao Checkout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Obter dados do plano
+        function getSelectedPlan() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('plan') || 'pro';
+        }
+
+        // Planos e preços
+        const plans = {
+            basic: { price: 29.00 },
+            pro: { price: 79.00 },
+            enterprise: { price: 199.00 }
+        };
+
+        // Atualizar valor
+        function updateAmount() {
+            const selectedPlan = getSelectedPlan();
+            const plan = plans[selectedPlan];
+            if (plan) {
+                document.getElementById('pixAmount').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+            }
+        }
+
+        // Copiar código PIX
+        function copyPixCode() {
+            const pixCode = document.getElementById('pixCode');
+            pixCode.select();
+            document.execCommand('copy');
+            
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Copiado!';
+            button.classList.add('bg-green-500');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-500');
+            }, 2000);
+        }
+
+        // Timer de expiração
+        let timeLeft = 15 * 60; // 15 minutos em segundos
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                // Código expirado
+                document.getElementById('paymentStatus').innerHTML = `
+                    <div class="text-red-400">
+                        <svg class="w-6 h-6 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <p class="text-sm">Código PIX expirado</p>
+                        <button onclick="location.reload()" class="mt-2 bg-white text-black px-4 py-2 rounded text-sm hover:bg-gray-200">
+                            Gerar Novo Código
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            timeLeft--;
+        }
+
+        // Verificar pagamento (simulado)
+        function checkPayment() {
+            const statusDiv = document.getElementById('paymentStatus');
+            statusDiv.innerHTML = `
+                <div class="animate-spin w-6 h-6 border-2 border-gray-600 border-t-white rounded-full mx-auto mb-2"></div>
+                <p class="text-sm text-gray-400">Verificando pagamento...</p>
+            `;
+            
+            // Simular verificação
+            setTimeout(() => {
+                // Simular pagamento não encontrado (em produção, seria uma chamada real à API)
+                statusDiv.innerHTML = `
+                    <div class="text-yellow-400">
+                        <svg class="w-6 h-6 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <p class="text-sm">Pagamento ainda não identificado</p>
+                        <p class="text-xs text-gray-400 mt-1">Pode levar até 2 minutos para aparecer</p>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        // Voltar para seleção de planos
+        function goBack() {
+            window.location.href = 'video.html';
+        }
+
+        // Simular confirmação de pagamento após um tempo
+        function simulatePaymentConfirmation() {
+            setTimeout(() => {
+                const statusDiv = document.getElementById('paymentStatus');
+                statusDiv.innerHTML = `
+                    <div class="text-green-400">
+                        <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <p class="font-medium">Pagamento Confirmado!</p>
+                        <p class="text-sm text-gray-400 mt-1">Redirecionando...</p>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    alert('Pagamento confirmado! Bem-vindo ao seu novo plano!');
+                    // Redirecionar para dashboard
+                }, 2000);
+            }, 30000); // Simular confirmação após 30 segundos
+        }
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAmount();
+            setInterval(updateTimer, 1000);
+            simulatePaymentConfirmation();
+        });
+    </script>
+</body>
+</html>

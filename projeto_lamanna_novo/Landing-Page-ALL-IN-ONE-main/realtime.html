@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Canvas - allinone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="sidebar-component.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+        
+        #canvas {
+            border: 2px solid rgba(128, 128, 128, 0.3);
+            border-radius: 8px;
+            cursor: crosshair;
+        }
+        
+        .canvas-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .result-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.8;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+        
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+        
+        /* Force sidebar font sizes to match other pages */
+        aside h3 { font-size: 0.875rem !important; }
+        aside label { font-size: 0.75rem !important; }
+        aside button { font-size: 0.875rem !important; }
+        aside textarea { font-size: 0.875rem !important; }
+        aside .text-xs { font-size: 0.75rem !important; }
+        aside .text-sm { font-size: 0.875rem !important; }
+        
+        /* Fix main sidebar font sizes */
+        sidebar-component * { font-size: 16px !important; }
+        sidebar-component .text-lg { font-size: 20px !important; }
+        sidebar-component .text-sm { font-size: 16px !important; }
+        sidebar-component .text-xs { font-size: 14px !important; }
+        sidebar-component h3 { font-size: 14px !important; }
+        sidebar-component button { font-size: 16px !important; }
+    </style>
+</head>
+<body class="bg-[#000000]">
+
+    <sidebar-component page="realtime"></sidebar-component>
+    
+    <div class="flex">
+        <!-- Settings Sidebar -->
+        <aside class="w-80 bg-[#1a1a1a] p-4 overflow-y-auto h-screen ml-64" style="border-right: 1px solid rgba(128, 128, 128, 0.3);">
+            <div class="space-y-6">
+                <!-- Model Section -->
+                <div>
+                    <div class="bg-[#2a2a2a] rounded-lg p-3" style="border: 1px solid rgba(128, 128, 128, 0.3);">
+                        <div class="text-xs text-gray-400 mb-1">MODELO</div>
+                        <div class="font-bold text-white">Realtime Canvas AI</div>
+                    </div>
+                </div>
+
+                <!-- Brush Settings -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Configurações do Pincel</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-xs text-gray-400">Tamanho do Pincel</label>
+                            <input type="range" id="brushSize" min="1" max="20" value="3" class="w-full">
+                            <div class="text-xs text-white" id="brushSizeValue">3px</div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400">Cor do Pincel</label>
+                            <div class="flex gap-2 mt-1">
+                                <button class="w-6 h-6 bg-white border-2 border-white rounded brush-color active" data-color="#FFFFFF"></button>
+                                <button class="w-6 h-6 bg-black border-2 border-gray-600 rounded brush-color" data-color="#000000"></button>
+                                <button class="w-6 h-6 bg-red-500 border-2 border-gray-600 rounded brush-color" data-color="#EF4444"></button>
+                                <button class="w-6 h-6 bg-blue-500 border-2 border-gray-600 rounded brush-color" data-color="#3B82F6"></button>
+                                <button class="w-6 h-6 bg-green-500 border-2 border-gray-600 rounded brush-color" data-color="#10B981"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Describe what you want -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">O que você quer gerar?</h3>
+                    <textarea id="drawingDescription" placeholder="Ex: uma estrela dourada brilhante, um coração vermelho romântico, uma flor rosa com pétalas..." class="w-full p-3 text-sm bg-[#2a2a2a] text-white rounded border" style="border-color: rgba(128, 128, 128, 0.3); min-height: 80px; resize: vertical;"></textarea>
+                    <div class="text-xs text-gray-400 mt-1">Seja específico: cores, estilo, detalhes, etc.</div>
+                </div>
+
+                <!-- Style Settings -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Estilo de Conversão</h3>
+                    <div class="space-y-2">
+                        <button class="w-full px-3 py-2 text-sm border-2 border-white bg-white/10 text-white rounded style-btn active" data-style="realistic">Realista</button>
+                        <button class="w-full px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="cartoon">Cartoon</button>
+                        <button class="w-full px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="anime">Anime</button>
+                        <button class="w-full px-3 py-2 text-sm border-2 text-white rounded style-btn" style="border-color: rgba(128, 128, 128, 0.3);" data-style="sketch">Sketch</button>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div>
+                    <h3 class="text-sm font-semibold text-white mb-2">Controles</h3>
+                    <div class="space-y-2">
+                        <button id="clearCanvas" class="w-full px-3 py-2 text-sm bg-[#2a2a2a] text-white rounded hover:bg-[#3a3a3a]" style="border: 1px solid rgba(128, 128, 128, 0.3);">Limpar Canvas</button>
+                        <button id="generateImage" class="w-full px-3 py-2 text-sm bg-white text-black rounded hover:bg-gray-200">Gerar Imagem (Baseado no Texto)</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="flex-1 p-8 text-white">
+            <h1 class="text-2xl font-bold text-white mb-6">Gerador de Imagens</h1>
+            
+            <div class="mb-4">
+                <p class="text-gray-400 text-sm">Desenhe algo no canvas e descreva o que você quer gerar no campo de texto.</p>
+                <p class="text-yellow-400 text-xs mt-2">⚠️ Nota: Este não é um real-time canvas como o Leonardo AI. É um gerador baseado em descrição de texto.</p>
+            </div>
+
+            <div class="flex gap-8">
+                <!-- Canvas Area -->
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold mb-4">Canvas de Rascunho</h3>
+                    <div class="canvas-container">
+                        <canvas id="canvas" width="512" height="512" class="bg-[#1a1a1a]"></canvas>
+                    </div>
+                </div>
+
+                <!-- Result Area -->
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold mb-4">Imagem Gerada</h3>
+                    <div id="resultContainer" class="w-[512px] h-[512px] bg-[#1a1a1a] rounded-lg flex items-center justify-center" style="border: 2px solid rgba(128, 128, 128, 0.3);">
+                        <div class="text-gray-400 text-center">
+                            <div class="text-4xl mb-2">🎨</div>
+                            <div>Descreva o que você quer no campo de texto</div>
+                            <div class="text-xs mt-2">e clique em "Gerar Imagem"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const resultContainer = document.getElementById('resultContainer');
+        
+        let isDrawing = false;
+        let currentColor = '#FFFFFF';
+        let currentSize = 3;
+        let currentStyle = 'realistic';
+        let drawTimeout;
+
+        // Canvas setup
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Drawing functions
+        function startDrawing(e) {
+            isDrawing = true;
+            draw(e);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            ctx.lineWidth = currentSize;
+            ctx.strokeStyle = currentColor;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+
+            // Debounce the AI generation
+            clearTimeout(drawTimeout);
+            drawTimeout = setTimeout(() => {
+                generateRealtimeImage();
+            }, 2000);
+        }
+
+        function stopDrawing() {
+            if (isDrawing) {
+                isDrawing = false;
+                ctx.beginPath();
+            }
+        }
+
+        // Event listeners for drawing
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Touch events for mobile
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            const mouseEvent = new MouseEvent('mouseup', {});
+            canvas.dispatchEvent(mouseEvent);
+        });
+
+        // Brush size control
+        document.getElementById('brushSize').addEventListener('input', (e) => {
+            currentSize = e.target.value;
+            document.getElementById('brushSizeValue').textContent = currentSize + 'px';
+        });
+
+        // Color selection
+        document.querySelectorAll('.brush-color').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.brush-color').forEach(b => {
+                    b.classList.remove('active');
+                    b.style.borderColor = '#6B7280';
+                });
+                btn.classList.add('active');
+                btn.style.borderColor = '#FFFFFF';
+                currentColor = btn.dataset.color;
+            });
+        });
+
+        // Style selection
+        document.querySelectorAll('.style-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.style-btn').forEach(b => {
+                    b.classList.remove('active', 'border-white', 'bg-white/10');
+                    b.style.borderColor = 'rgba(128, 128, 128, 0.3)';
+                });
+                btn.classList.add('active', 'border-white', 'bg-white/10');
+                btn.style.borderColor = '#FFFFFF';
+                currentStyle = btn.dataset.style;
+            });
+        });
+
+        // Clear canvas
+        document.getElementById('clearCanvas').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            resultContainer.innerHTML = `
+                <div class="text-gray-400 text-center">
+                    <div class="text-4xl mb-2">🎨</div>
+                    <div>Comece a desenhar para ver a magia acontecer!</div>
+                </div>
+            `;
+        });
+
+        // Generate image manually
+        document.getElementById('generateImage').addEventListener('click', () => {
+            generateRealtimeImage();
+        });
+
+        // Generate image based on description and style
+        async function generateRealtimeImage() {
+            const description = document.getElementById('drawingDescription').value.trim();
+            
+            if (!description) {
+                alert('Por favor, descreva o que você quer gerar no campo de texto!');
+                return;
+            }
+
+            resultContainer.innerHTML = `
+                <div class="text-gray-400 text-center">
+                    <div class="text-4xl mb-2">⏳</div>
+                    <div>Gerando: ${description}...</div>
+                </div>
+            `;
+
+            const stylePrompts = {
+                'realistic': 'photorealistic, detailed, high quality, professional photography',
+                'cartoon': 'cartoon style, colorful, animated, digital art, vibrant colors',
+                'anime': 'anime style, beautiful digital painting, detailed artwork',
+                'sketch': 'artistic pencil sketch, detailed drawing, black and white'
+            };
+            
+            const styleText = stylePrompts[currentStyle] || stylePrompts['realistic'];
+            const finalPrompt = `${description}, ${styleText}, masterpiece, high resolution`;
+            
+            console.log('Final prompt:', finalPrompt);
+
+            const seed = Math.floor(Math.random() * 1000000);
+            
+            const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=512&height=512&seed=${seed}&enhance=true`;
+            
+            displayResult(imageUrl);
+        }
+        
+
+        
+
+        
+        function analyzeAndConvert(imageData) {
+            const data = imageData.data;
+            const width = imageData.width;
+            const height = imageData.height;
+            
+            // Get all drawn points
+            let points = [];
+            for (let i = 0; i < data.length; i += 4) {
+                if (data[i + 3] > 0) {
+                    const pixelIndex = i / 4;
+                    const x = pixelIndex % width;
+                    const y = Math.floor(pixelIndex / width);
+                    points.push({x, y});
+                }
+            }
+            
+            if (points.length === 0) {
+                return {
+                    prompt: 'beautiful artwork',
+                    shapeType: 'empty',
+                    aspectRatio: 1,
+                    pointCount: 0
+                };
+            }
+            
+            // Calculate basic properties
+            const minX = Math.min(...points.map(p => p.x));
+            const maxX = Math.max(...points.map(p => p.x));
+            const minY = Math.min(...points.map(p => p.y));
+            const maxY = Math.max(...points.map(p => p.y));
+            const w = maxX - minX;
+            const h = maxY - minY;
+            const aspectRatio = w / h;
+            
+            // Simplified shape detection based on aspect ratio and basic patterns
+            let shapeType = 'drawing';
+            let description = '';
+            
+            if (aspectRatio > 2.5) {
+                shapeType = 'horizontal';
+                description = 'horizontal line drawing, landscape sketch';
+            } else if (aspectRatio < 0.4) {
+                shapeType = 'vertical';
+                description = 'vertical line drawing, tall object sketch';
+            } else if (aspectRatio > 0.8 && aspectRatio < 1.2) {
+                // Square-ish shape
+                if (points.length < 50) {
+                    shapeType = 'simple';
+                    description = 'simple geometric shape, basic drawing';
+                } else {
+                    shapeType = 'complex';
+                    description = 'detailed square drawing, complex sketch';
+                }
+            } else {
+                // Rectangular or other shapes
+                if (points.length < 30) {
+                    shapeType = 'minimal';
+                    description = 'minimal sketch, simple line art';
+                } else if (points.length < 100) {
+                    shapeType = 'medium';
+                    description = 'medium complexity drawing, sketch art';
+                } else {
+                    shapeType = 'detailed';
+                    description = 'detailed drawing, complex artwork';
+                }
+            }
+            
+            const stylePrompt = getStylePrompt();
+            
+            return {
+                prompt: `${description}, ${stylePrompt}, high quality, masterpiece`,
+                shapeType: shapeType,
+                aspectRatio: aspectRatio,
+                pointCount: points.length
+            };
+        }
+        
+        function getStylePrompt() {
+            const styles = {
+                'realistic': 'photorealistic, detailed',
+                'cartoon': 'cartoon style, colorful',
+                'anime': 'anime style, beautiful',
+                'sketch': 'artistic sketch'
+            };
+            return styles[currentStyle] || styles['realistic'];
+        }
+        
+        function displayResult(imageUrl) {
+            console.log('Trying to load image:', imageUrl);
+            
+            const img = new Image();
+            
+            img.onload = () => {
+                console.log('Image loaded successfully');
+                resultContainer.innerHTML = '';
+                img.className = 'w-full h-full object-cover rounded-lg';
+                resultContainer.appendChild(img);
+                
+                // Save to history
+                const history = JSON.parse(sessionStorage.getItem('imageHistory') || '[]');
+                const newImage = {
+                    id: Date.now(),
+                    url: imageUrl,
+                    prompt: document.getElementById('drawingDescription').value.trim(),
+                    timestamp: new Date().toISOString(),
+                    type: 'realtime-canvas'
+                };
+                history.unshift(newImage);
+                if (history.length > 50) history.pop();
+                sessionStorage.setItem('imageHistory', JSON.stringify(history));
+            };
+            
+            img.onerror = (error) => {
+                console.error('Image load error:', error);
+                tryAlternativeAPI();
+            };
+            
+            img.src = imageUrl;
+        }
+        
+        function tryAlternativeAPI() {
+            const description = document.getElementById('drawingDescription').value.trim();
+            
+            if (!description) {
+                resultContainer.innerHTML = `
+                    <div class="text-red-400 text-center">
+                        <div class="text-4xl mb-2">❌</div>
+                        <div>Erro: Descreva o que você quer gerar</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultContainer.innerHTML = `
+                <div class="text-yellow-400 text-center">
+                    <div class="text-4xl mb-2">⏳</div>
+                    <div>Tentando novamente...</div>
+                </div>
+            `;
+            
+            const seed = Math.floor(Math.random() * 1000000);
+            const alternativeUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(description)}?width=512&height=512&seed=${seed}`;
+            
+            const img = new Image();
+            
+            img.onload = () => {
+                resultContainer.innerHTML = '';
+                img.className = 'w-full h-full object-cover rounded-lg';
+                resultContainer.appendChild(img);
+                
+                // Save to history
+                const history = JSON.parse(sessionStorage.getItem('imageHistory') || '[]');
+                const newImage = {
+                    id: Date.now(),
+                    url: alternativeUrl,
+                    prompt: description,
+                    timestamp: new Date().toISOString(),
+                    type: 'realtime-canvas'
+                };
+                history.unshift(newImage);
+                if (history.length > 50) history.pop();
+                sessionStorage.setItem('imageHistory', JSON.stringify(history));
+            };
+            
+            img.onerror = () => {
+                resultContainer.innerHTML = `
+                    <div class="text-red-400 text-center">
+                        <div class="text-4xl mb-2">❌</div>
+                        <div>Erro ao gerar imagem</div>
+                        <div class="text-xs mt-2">Verifique sua conexão</div>
+                    </div>
+                `;
+            };
+            
+            img.src = alternativeUrl;
+        }
+
+
+    </script>
+</body>
+</html>

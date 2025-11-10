@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Modelos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; color: #fff; font-family: Arial; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 32px; margin-bottom: 40px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 20px; cursor: pointer; transition: all 0.3s; }
+        .card:hover { border-color: #fff; transform: translateY(-2px); }
+        .icon { width: 60px; height: 60px; background: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; font-weight: bold; font-size: 18px; }
+        .title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .desc { color: #999; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Modelos de IA</h1>
+        <div class="grid">
+            <div class="card" onclick="go('Pollinations AI')">
+                <div class="icon">PA</div>
+                <div class="title">Pollinations AI</div>
+                <div class="desc">Modelo padrão</div>
+            </div>
+            <div class="card" onclick="go('FLUX')">
+                <div class="icon">FL</div>
+                <div class="title">FLUX</div>
+                <div class="desc">Alta qualidade</div>
+            </div>
+            <div class="card" onclick="go('Stable Diffusion')">
+                <div class="icon">SD</div>
+                <div class="title">Stable Diffusion</div>
+                <div class="desc">Versátil</div>
+            </div>
+            <div class="card" onclick="go('DALL-E')">
+                <div class="icon">DE</div>
+                <div class="title">DALL-E</div>
+                <div class="desc">OpenAI</div>
+            </div>
+            <div class="card" onclick="go('Midjourney')">
+                <div class="icon">MJ</div>
+                <div class="title">Midjourney</div>
+                <div class="desc">Artístico</div>
+            </div>
+            <div class="card" onclick="go('Leonardo AI')">
+                <div class="icon">LA</div>
+                <div class="title">Leonardo AI</div>
+                <div class="desc">Profissional</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function go(model) {
+            localStorage.setItem('selectedModel', model);
+            window.location.href = 'image.html';
+        }
+    </script>
+</body>
+</html>
